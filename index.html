@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b09">
+  <meta name="description" content="Train with purpose. Explore strength, calisthenics, nutrition and recovery with CRIS FIT AI.">
+  <title>CRIS FIT AI — Build Your Stronger Self</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="./script.js" defer></script>
+  <script type="module" src="./supabase-entry.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="CRIS FIT AI home">
+        <span class="brand-mark" aria-hidden="true">C<span>+</span></span>
+        <span class="brand-name">CRIS FIT <span>AI</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#workouts">Workouts</a>
+        <a href="#meal-planner" aria-label="Nutrition and meal planner">Nutrition</a>
+        <a href="#calisthenics">Calisthenics</a>
+        <a href="#coach">AI Coach</a>
+        <a href="#progress">Progress</a>
+        <a href="#recovery">Recovery</a>
+        <a href="#membership">Membership</a>
+        <a class="nav-cta" href="#planner" aria-label="Open workout planner">Workout planner <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero-image" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Train smarter. Get stronger.</p>
+        <h1>BUILD YOUR<br>STRONGER <span>SELF.</span></h1>
+        <p class="hero-copy">A stronger you starts with a plan that moves with you. Find your training, fuel and recovery rhythm.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#membership">Get started <span aria-hidden="true">↗</span></a>
+          <a class="button button-ghost" href="#workouts"><span class="play-icon" aria-hidden="true">▶</span> Explore workouts</a>
+        </div>
+        <div class="hero-note"><span class="pulse-dot"></span> Your goals. Your pace. Your next level.</div>
+      </div>
+      <a class="scroll-cue" href="#workouts" aria-label="Scroll to workouts"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="section dashboard-section" id="dashboard">
+      <div class="container">
+        <div class="section-heading heading-row reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Your training, in focus</p>
+            <h2>YOUR PERSONAL<br><span>DASHBOARD.</span></h2>
+          </div>
+          <p class="section-intro">Keep your goals, profile and training milestones in one place. Your profile is saved locally in this browser.</p>
+        </div>
+
+        <div class="dashboard-greeting-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Your snapshot</p>
+            <h3 id="dashboard-greeting">Your progress at a glance.</h3>
+          </div>
+          <button class="button button-outline profile-edit-toggle" id="profile-edit-toggle" type="button" aria-expanded="false" aria-controls="profile-form" hidden>Edit profile</button>
+        </div>
+
+        <div class="dashboard-stats-grid" id="dashboard-stats-grid"></div>
+
+        <div class="dashboard-detail-grid">
+          <article class="dashboard-detail-card">
+            <div class="dashboard-card-heading">
+              <span class="eyebrow"><span class="eyebrow-line"></span> About you</span>
+            </div>
+            <div class="profile-overview-content" id="profile-overview-content"></div>
+          </article>
+          <article class="dashboard-detail-card">
+            <div class="dashboard-card-heading">
+              <span class="eyebrow"><span class="eyebrow-line"></span> The latest</span>
+              <h4>PROGRESS SUMMARY</h4>
+            </div>
+            <div class="dashboard-progress-summary" id="dashboard-progress-summary" aria-live="polite"></div>
+          </article>
+        </div>
+
+        <form class="profile-form" id="profile-form" hidden>
+          <div class="profile-form-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> Make it yours</p>
+              <h3 id="profile-form-title">CREATE YOUR PROFILE</h3>
+            </div>
+            <button class="profile-cancel" id="profile-cancel" type="button" hidden>Cancel</button>
+          </div>
+          <div class="profile-fields-grid">
+            <label class="profile-field profile-field-wide" for="profile-name">Name
+              <input id="profile-name" name="name" type="text" minlength="1" maxlength="60" autocomplete="name" placeholder="Your name" required>
+            </label>
+            <label class="profile-field" for="profile-age">Age
+              <input id="profile-age" name="age" type="number" min="13" max="120" step="1" inputmode="numeric" placeholder="e.g. 28" required>
+            </label>
+            <label class="profile-field" for="profile-gender">Gender
+              <select id="profile-gender" name="gender" required>
+                <option value="prefer-not-to-say">Prefer not to say</option>
+                <option value="woman">Woman</option>
+                <option value="man">Man</option>
+                <option value="non-binary">Non-binary</option>
+                <option value="self-describe">Self-describe</option>
+              </select>
+            </label>
+            <label class="profile-field profile-gender-other" id="profile-gender-other-wrap" for="profile-gender-other" hidden>Describe your gender
+              <input id="profile-gender-other" name="genderOther" type="text" maxlength="40" placeholder="Optional description">
+            </label>
+            <label class="profile-field" for="profile-height">Height <span>cm</span>
+              <input id="profile-height" name="height" type="number" min="100" max="250" step="0.1" inputmode="decimal" placeholder="e.g. 170" required>
+            </label>
+            <label class="profile-field" for="profile-weight">Current weight <span>kg</span>
+              <input id="profile-weight" name="weight" type="number" min="0.1" max="500" step="0.1" inputmode="decimal" placeholder="e.g. 72.5" required>
+            </label>
+            <label class="profile-field" for="profile-goal">Fitness goal
+              <select id="profile-goal" name="goal" required>
+                <option value="muscle-gain">Muscle gain</option>
+                <option value="fat-loss">Fat loss</option>
+                <option value="strength">Strength</option>
+                <option value="general-fitness">General fitness</option>
+                <option value="maintenance">Maintenance</option>
+              </select>
+            </label>
+            <label class="profile-field" for="profile-experience">Experience level
+              <select id="profile-experience" name="experience" required>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </label>
+            <label class="profile-field profile-field-wide" for="profile-training-style">Preferred training style
+              <select id="profile-training-style" name="trainingStyle" required>
+                <option value="strength">Strength training</option>
+                <option value="calisthenics">Calisthenics</option>
+                <option value="cardio">Cardio</option>
+                <option value="group">Group classes</option>
+                <option value="mixed">A mix of everything</option>
+                <option value="home">Home workouts</option>
+              </select>
+            </label>
+          </div>
+          <p class="profile-form-message" id="profile-form-message" role="alert" hidden></p>
+          <div class="profile-form-actions">
+            <button class="button button-primary profile-save" type="submit">Save profile <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+        <p class="profile-storage-status" id="profile-storage-status" role="status">Profile details stay in this browser and are not sent to a server.</p>
+      </div>
+    </section>
+
+    <section class="section workouts-section" id="workouts">
+      <div class="container">
+        <div class="section-heading heading-row reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Strength, your way</p>
+            <h2>TRAIN WITH <span>INTENT.</span></h2>
+          </div>
+          <div class="workouts-intro">
+            <p class="section-intro">Build a balanced routine around the muscle groups you want to strengthen. Start where you are and keep showing up.</p>
+            <a class="text-link" href="#planner">Build a 7-day plan <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="category-grid">
+          <a class="category-card reveal" href="#coach">
+            <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=85" alt="Athlete training chest with a barbell" loading="lazy">
+            <span class="card-index">01 / PUSH</span><span class="category-title">CHEST</span><span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card reveal" href="#coach">
+            <img src="https://images.unsplash.com/photo-1534368270820-9de3d8053204?auto=format&fit=crop&w=800&q=85" alt="Athlete performing a back exercise" loading="lazy">
+            <span class="card-index">02 / PULL</span><span class="category-title">BACK</span><span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card reveal" href="#coach">
+            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=85" alt="Athlete building arm strength with dumbbells" loading="lazy">
+            <span class="card-index">03 / CONTROL</span><span class="category-title">ARMS</span><span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card reveal" href="#coach">
+            <img src="https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?auto=format&fit=crop&w=800&q=85" alt="Athlete training shoulders in the gym" loading="lazy">
+            <span class="card-index">04 / BUILD</span><span class="category-title">SHOULDERS</span><span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card reveal" href="#coach">
+            <img src="https://images.unsplash.com/photo-1434596922112-19c563067271?auto=format&fit=crop&w=800&q=85" alt="Athlete working through a lower-body exercise" loading="lazy">
+            <span class="card-index">05 / FOUNDATION</span><span class="category-title">LEGS</span><span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card reveal" href="#coach">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=85" alt="Athlete focused on core strength" loading="lazy">
+            <span class="card-index">06 / CORE</span><span class="category-title">ABS</span><span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-section calisthenics-section" id="calisthenics">
+      <div class="feature-image calisthenics-image" role="img" aria-label="Athlete training bodyweight strength outdoors"></div>
+      <div class="container feature-container">
+        <div class="feature-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Own your movement</p>
+          <h2>BUILT BY<br><span>BODYWEIGHT.</span></h2>
+          <p>Calisthenics turns the strongest tool you have — your own body — into a complete training system. Build control, mobility and real-world strength, one rep at a time.</p>
+          <ul class="check-list">
+            <li><span>+</span> Progressions for every starting point</li>
+            <li><span>+</span> Train with minimal equipment</li>
+            <li><span>+</span> Strength that travels with you</li>
+          </ul>
+          <a class="text-link" href="#coach">Explore bodyweight training <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <span class="vertical-label">MOVE WITH PURPOSE — 01</span>
+    </section>
+
+    <section class="section nutrition-section" id="nutrition">
+      <div class="container nutrition-layout">
+        <div class="nutrition-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Fuel the work</p>
+          <h2>GOOD FOOD.<br><span>GREAT ENERGY.</span></h2>
+          <p>Make nutrition feel doable. Build a meal-planning routine around balanced plates, familiar ingredients and the habits that support your training.</p>
+          <a class="button button-primary" href="#meal-planner">Plan my meals <span aria-hidden="true">↗</span></a>
+          <p class="fine-print">Nutrition guidance is educational and not a substitute for personalized medical advice.</p>
+        </div>
+        <div class="nutrition-visual reveal">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85" alt="Colorful balanced meal with fresh vegetables and grains" loading="lazy">
+          <div class="nutrition-tag"><span class="tag-icon">✳</span><span><strong>PLAN WITH PURPOSE</strong><small>Simple meals. Better habits.</small></span></div>
+          <div class="nutrition-stamp" aria-hidden="true">FUEL<br><span>YOUR</span><br>FOCUS</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section meal-planner-section" id="meal-planner">
+      <div class="container">
+        <div class="section-heading heading-row reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> AI nutrition &amp; meal planner</p>
+            <h2>EAT WELL.<br><span>SPEND SMART.</span></h2>
+          </div>
+          <p class="section-intro">Build a practical Kenyan-inspired weekly menu around your goal, daily budget, dietary preference and the foods you have.</p>
+        </div>
+
+        <form class="meal-planner-form reveal" id="meal-planner-form">
+          <div class="meal-planner-fields">
+            <div class="planner-field">
+              <label for="meal-goal">01 <span>YOUR GOAL</span></label>
+              <select id="meal-goal" name="goal">
+                <option value="muscle-gain">Muscle gain</option>
+                <option value="fat-loss">Fat loss</option>
+                <option value="maintenance">Maintenance</option>
+              </select>
+            </div>
+            <div class="planner-field">
+              <label for="meal-budget">02 <span>DAILY FOOD BUDGET</span></label>
+              <div class="budget-input">
+                <span>KSh</span>
+                <input id="meal-budget" name="budget" type="number" min="100" max="3000" step="50" value="500" inputmode="numeric" required>
+              </div>
+            </div>
+            <div class="planner-field">
+              <label for="meal-diet">03 <span>DIETARY PREFERENCE</span></label>
+              <select id="meal-diet" name="diet">
+                <option value="none">No restriction</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="vegan">Vegan</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="food-picker">
+            <legend>04 <span>FOODS YOU HAVE AVAILABLE</span></legend>
+            <p class="food-picker-hint" id="food-preference-note">Choose foods to include. Your plan will only use selected foods that fit your dietary preference.</p>
+            <div class="food-options">
+              <label class="food-option"><input type="checkbox" name="foods" value="eggs" checked><span>Eggs</span></label>
+              <label class="food-option"><input type="checkbox" name="foods" value="beans" checked><span>Beans</span></label>
+              <label class="food-option"><input type="checkbox" name="foods" value="rice" checked><span>Rice</span></label>
+              <label class="food-option"><input type="checkbox" name="foods" value="ugali" checked><span>Ugali</span></label>
+              <label class="food-option"><input type="checkbox" name="foods" value="sukuma" checked><span>Sukuma wiki</span></label>
+              <label class="food-option"><input type="checkbox" name="foods" value="ndengu" checked><span>Ndengu</span></label>
+              <label class="food-option"><input type="checkbox" name="foods" value="banana" checked><span>Bananas</span></label>
+              <label class="food-option"><input type="checkbox" name="foods" value="milk" checked><span>Milk</span></label>
+              <label class="food-option"><input type="checkbox" name="foods" value="chicken" checked><span>Chicken</span></label>
+              <label class="food-option"><input type="checkbox" name="foods" value="cooking-oil" checked><span>Cooking oil</span></label>
+            </div>
+          </fieldset>
+
+          <div class="meal-form-footer">
+            <p class="meal-form-message" id="meal-form-message" role="alert" hidden></p>
+            <button class="button button-primary meal-submit" type="submit">Generate my 7-day meal plan <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="meal-planner-note">Generated in your browser using estimated portions, Kenyan food prices and nutrition data; no AI service is connected. Estimates vary by portion and location and are not medical or dietetic advice.</p>
+        </form>
+
+        <div class="meal-plan-results" id="meal-plan-results" hidden>
+          <div class="meal-results-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> Your week, served</p>
+              <h3>7-DAY MEAL PLAN</h3>
+              <p class="meal-plan-summary" id="meal-plan-summary" aria-live="polite"></p>
+            </div>
+            <button class="button button-outline meal-regenerate" type="button" id="meal-regenerate">Refresh meals <span aria-hidden="true">↻</span></button>
+          </div>
+          <p class="meal-budget-status" id="meal-budget-status" role="status"></p>
+          <div class="meal-days-grid" id="meal-days-grid"></div>
+          <p class="meal-disclaimer">Calories and macros are estimates, not personal targets. Individual needs vary with factors like body size, activity and health. Consult a qualified health professional for individualized nutrition guidance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section progress-section" id="progress">
+      <div class="container">
+        <div class="section-heading heading-row reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Consistency you can see</p>
+            <h2>TRACK YOUR<br><span>PROGRESS.</span></h2>
+          </div>
+          <p class="section-intro">Log measurements and workout performance to follow your trends, celebrate personal records and keep your week moving.</p>
+        </div>
+
+        <div class="progress-week-panel">
+          <div class="progress-subheading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> This week</p>
+              <h3 id="progress-week-title">WEEKLY SUMMARY</h3>
+            </div>
+            <p class="local-save-note"><span class="pulse-dot"></span> Saved only on this device</p>
+          </div>
+          <div class="weekly-summary-grid" id="weekly-summary-grid" aria-live="polite"></div>
+          <div class="workout-week-header">
+            <h4>WORKOUT COMPLETIONS</h4>
+            <p>Mark each day you complete a workout.</p>
+          </div>
+          <div class="workout-week-grid" id="workout-week-grid"></div>
+        </div>
+
+        <div class="progress-entry-layout">
+          <div class="progress-entry-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Add a check-in</p>
+            <h3>SMALL STEPS.<br><span>REAL PROGRESS.</span></h3>
+            <p>Record any measurements you have, add a workout result, or log both together. Choose a date to build your timeline.</p>
+            <p class="unit-note">Measurements use kg and cm. Workout load uses kg. Entries stay in this browser on this device.</p>
+          </div>
+          <form class="progress-form" id="progress-form">
+            <div class="progress-form-heading">
+              <span>NEW PROGRESS ENTRY</span>
+              <label for="progress-date">ENTRY DATE</label>
+            </div>
+            <input id="progress-date" name="date" type="date" required>
+
+            <fieldset class="progress-measurements">
+              <legend>BODY MEASUREMENTS <small>Optional</small></legend>
+              <label>Weight <span>kg</span><input name="weight" type="number" min="0.1" max="500" step="0.1" placeholder="e.g. 72.5" inputmode="decimal"></label>
+              <label>Waist <span>cm</span><input name="waist" type="number" min="0.1" max="300" step="0.1" placeholder="e.g. 82" inputmode="decimal"></label>
+              <label>Chest <span>cm</span><input name="chest" type="number" min="0.1" max="300" step="0.1" placeholder="e.g. 98" inputmode="decimal"></label>
+              <label>Arm <span>cm</span><input name="arm" type="number" min="0.1" max="150" step="0.1" placeholder="e.g. 34" inputmode="decimal"></label>
+            </fieldset>
+
+            <fieldset class="progress-performance">
+              <legend>WORKOUT PERFORMANCE <small>Optional</small></legend>
+              <label class="performance-exercise">Exercise<input name="exercise" type="text" maxlength="60" placeholder="e.g. Bench press"></label>
+              <label>Load <span>kg · optional</span><input name="load" type="number" min="0" max="1000" step="0.5" placeholder="Bodyweight / none" inputmode="decimal"></label>
+              <label>Sets<input name="sets" type="number" min="1" max="30" step="1" value="3" inputmode="numeric"></label>
+              <label>Reps<input name="reps" type="number" min="1" max="1000" step="1" placeholder="e.g. 8" inputmode="numeric"></label>
+            </fieldset>
+            <p class="progress-form-message" id="progress-form-message" role="alert" hidden></p>
+            <button class="button button-primary progress-submit" type="submit">Save progress entry <span aria-hidden="true">↗</span></button>
+            <p class="progress-storage-status" id="progress-storage-status" role="status">Your entries are stored locally in this browser.</p>
+          </form>
+        </div>
+
+        <div class="progress-charts-section">
+          <div class="progress-subheading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> Your trends</p>
+              <h3>PROGRESS OVER TIME</h3>
+            </div>
+            <p class="chart-caption">Charts show your most recent entries.</p>
+          </div>
+          <div class="progress-charts-grid" id="progress-charts"></div>
+        </div>
+
+        <div class="progress-records-layout">
+          <section class="personal-records">
+            <div class="progress-subheading">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-line"></span> Your best</p>
+                <h3>PERSONAL RECORDS</h3>
+              </div>
+            </div>
+            <div class="personal-records-list" id="personal-records-list"></div>
+          </section>
+          <section class="progress-history">
+            <div class="progress-subheading">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-line"></span> Your log</p>
+                <h3>RECENT ENTRIES</h3>
+              </div>
+              <span class="history-count" id="history-count">0 entries</span>
+            </div>
+            <div class="progress-history-list" id="progress-history-list"></div>
+          </section>
+        </div>
+        <p class="progress-disclaimer">Progress tracking is for personal information only. Measurements can fluctuate; use consistent conditions and consult a qualified health professional for health concerns.</p>
+      </div>
+    </section>
+
+    <section class="recovery-section" id="recovery">
+      <div class="recovery-bg" aria-hidden="true"></div>
+      <div class="container recovery-content reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Rest is part of the work</p>
+        <h2>RECOVER.<br><span>RESET. REPEAT.</span></h2>
+        <p>Make room for the moments between reps. Thoughtful recovery, steady breathing and quality rest help you return ready to move.</p>
+        <a class="button button-light" href="#coach">Explore recovery <span aria-hidden="true">↗</span></a>
+      </div>
+      <span class="recovery-caption">BREATHE IN. LET GO. BEGIN AGAIN.</span>
+    </section>
+
+    <section class="coach-section section" id="coach">
+      <div class="container coach-layout">
+        <div class="coach-symbol reveal" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span>C<span>+</span></span></div>
+        <div class="coach-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A smarter way to train</p>
+          <h2>MEET YOUR<br><span>AI COACH.</span></h2>
+          <p>Ask about training, nutrition, recovery or movement. Try the local demo coach below; a real AI service can be connected later.</p>
+          <span class="coming-soon"><span class="pulse-dot"></span> Demo mode · built-in responses</span>
+          <a class="button button-primary coach-planner-link" href="#planner">Build your 7-day plan <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="container coach-chat-wrap">
+        <div class="coach-chat-panel">
+          <div class="coach-chat-header">
+            <div class="coach-chat-identity">
+              <span class="coach-chat-mark" aria-hidden="true">C<span>+</span></span>
+              <span><strong>CRIS FIT COACH</strong><small>DEMO · GENERAL FITNESS GUIDANCE</small></span>
+            </div>
+            <span class="demo-pill"><span class="pulse-dot"></span> DEMO</span>
+          </div>
+          <p class="coach-safety-note"><strong>Safety first</strong> Never train through serious, sharp or worsening pain, and never ignore an injury. Stop and seek qualified medical advice; for a medical emergency, contact local emergency services.</p>
+          <div class="coach-chat-log" id="coach-chat-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Coach conversation"></div>
+          <div class="coach-suggestions">
+            <span>TRY ASKING</span>
+            <div class="coach-suggestion-list">
+              <button type="button" class="coach-suggestion" data-question="How often should I train as a beginner?">A beginner workout routine</button>
+              <button type="button" class="coach-suggestion" data-question="How can I build muscle?">Building muscle</button>
+              <button type="button" class="coach-suggestion" data-question="What should I eat after a workout?">Post-workout nutrition</button>
+              <button type="button" class="coach-suggestion" data-question="How can I recover better?">Recovery tips</button>
+              <button type="button" class="coach-suggestion" data-question="How should I stretch before a workout?">Stretching</button>
+              <button type="button" class="coach-suggestion" data-question="How should I breathe during lifts?">Breathing</button>
+              <button type="button" class="coach-suggestion" data-question="How can I improve my squat technique?">Exercise technique</button>
+            </div>
+          </div>
+          <form class="coach-chat-form" id="coach-chat-form">
+            <label class="visually-hidden" for="coach-chat-input">Ask the demo coach a question</label>
+            <textarea id="coach-chat-input" name="message" rows="1" maxlength="500" placeholder="Ask about training, nutrition, recovery…" required></textarea>
+            <button type="submit" class="coach-send-button" aria-label="Send message">SEND <span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="coach-chat-footnote" id="coach-chat-status" role="status">Demo responses are generated on this page. Messages are not sent to an AI service or saved.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section planner-section" id="planner">
+      <div class="container">
+        <div class="section-heading heading-row reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Your week, mapped out</p>
+            <h2>YOUR PERSONAL<br><span>WORKOUT PLAN.</span></h2>
+          </div>
+          <p class="section-intro">Choose your goal, experience and equipment to build a practical 7-day training outline.</p>
+        </div>
+
+        <div class="planner-layout">
+          <form class="planner-form reveal" id="workout-planner">
+            <div class="planner-field">
+              <label for="planner-goal">01 <span>YOUR FITNESS GOAL</span></label>
+              <select id="planner-goal" name="goal">
+                <option value="muscle">Muscle building</option>
+                <option value="fat-loss">Fat loss</option>
+                <option value="six-pack">Six-pack focus</option>
+                <option value="strength">Strength</option>
+                <option value="general">General fitness</option>
+              </select>
+            </div>
+            <div class="planner-field">
+              <label for="planner-experience">02 <span>YOUR EXPERIENCE</span></label>
+              <select id="planner-experience" name="experience">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="planner-field">
+              <label for="planner-equipment">03 <span>YOUR EQUIPMENT</span></label>
+              <select id="planner-equipment" name="equipment">
+                <option value="gym">Gym access</option>
+                <option value="none">No equipment</option>
+              </select>
+            </div>
+            <button class="button button-primary planner-submit" type="submit">Generate my 7-day plan <span aria-hidden="true">↗</span></button>
+            <p class="planner-privacy">Generated in your browser from your selections. No AI service or account required.</p>
+          </form>
+
+          <div class="planner-preview reveal" aria-hidden="true">
+            <span class="preview-kicker">YOUR NEXT 7 DAYS</span>
+            <div class="preview-days">
+              <span class="preview-day active">M<span>PUSH</span></span>
+              <span class="preview-day">T<span>LEGS</span></span>
+              <span class="preview-day rest">W<span>REST</span></span>
+              <span class="preview-day active">T<span>PULL</span></span>
+              <span class="preview-day active">F<span>CORE</span></span>
+              <span class="preview-day">S<span>MOVE</span></span>
+              <span class="preview-day rest">S<span>RESET</span></span>
+            </div>
+            <div class="preview-bottom"><span class="pulse-dot"></span> A balanced week starts here.</div>
+          </div>
+        </div>
+
+        <div class="planner-results" id="planner-results" aria-live="polite" aria-atomic="false" hidden>
+          <div class="planner-results-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> Plan generated</p>
+              <h3 id="planner-title">YOUR 7-DAY PLAN</h3>
+              <p class="planner-summary" id="planner-summary"></p>
+            </div>
+            <button class="button button-outline planner-regenerate" type="button" id="planner-regenerate">Regenerate plan <span aria-hidden="true">↻</span></button>
+          </div>
+          <div class="plan-days-grid" id="plan-days-grid"></div>
+          <p class="planner-disclaimer">Training outline for general education. Adjust exercises to your ability, prioritize good form, and stop if you feel pain. Consult a qualified professional if you have health concerns.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section membership-section" id="membership">
+      <div class="container">
+        <div class="section-heading centered-heading reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Clear plans. Stronger progress. <span class="eyebrow-line"></span></p>
+          <h2>FIND YOUR<br><span>TRAINING LEVEL.</span></h2>
+          <p>Start with the essentials or explore the tools designed to support your next level.</p>
+        </div>
+        <div class="plan-grid">
+          <article class="plan-card reveal" aria-labelledby="free-plan-title">
+            <div class="plan-top"><span class="plan-label">BUILD YOUR FOUNDATION</span><span class="plan-symbol">01</span></div>
+            <h3 id="free-plan-title">FREE</h3>
+            <p class="plan-price"><span class="price-currency">KSh</span> <strong>0</strong><span class="price-period">/ month</span></p>
+            <p class="plan-description">The core tools to plan your training, build steady habits and track your progress.</p>
+            <ul class="plan-list" aria-label="Free plan features">
+              <li><span aria-hidden="true">✓</span> Basic workout planner</li>
+              <li><span aria-hidden="true">✓</span> Basic nutrition planner</li>
+              <li><span aria-hidden="true">✓</span> Progress tracking</li>
+              <li><span aria-hidden="true">✓</span> Limited AI Coach messages</li>
+            </ul>
+            <a class="button button-outline" href="#planner">Get started free <span aria-hidden="true">↗</span></a>
+            <p class="plan-action-note">KSh 0 per month. No payment required.</p>
+          </article>
+          <article class="plan-card plan-featured reveal" aria-labelledby="pro-plan-title">
+            <div class="plan-top"><span class="plan-label">FOR YOUR NEXT LEVEL</span><span class="popular-badge">GO FURTHER</span></div>
+            <h3 id="pro-plan-title">PRO</h3>
+            <p class="plan-price"><span class="price-currency">KSh</span> <strong>500</strong><span class="price-period">/ month</span></p>
+            <p class="plan-description">More personalized guidance and deeper tools to keep your training moving forward.</p>
+            <ul class="plan-list" aria-label="Pro plan features">
+              <li><span aria-hidden="true">✓</span> Unlimited personalized workout plans</li>
+              <li><span aria-hidden="true">✓</span> Advanced nutrition plans</li>
+              <li><span aria-hidden="true">✓</span> Full AI fitness coach access</li>
+              <li><span aria-hidden="true">✓</span> Detailed progress analytics</li>
+              <li><span aria-hidden="true">✓</span> Muscle-building and fat-loss guidance</li>
+              <li><span aria-hidden="true">✓</span> Premium workout programs</li>
+            </ul>
+            <button class="button button-primary demo-upgrade-button" type="button" data-demo-upgrade aria-describedby="membership-demo-status">Upgrade to Pro <span aria-hidden="true">↗</span></button>
+            <p class="plan-action-note">Monthly plan · Demo upgrade only</p>
+          </article>
+        </div>
+        <p class="membership-note reveal" id="membership-demo-status" role="status" aria-live="polite">Plan features are a preview; memberships and access limits are not active. Pro subscriptions are not connected yet, and no payment is collected here.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#home" aria-label="CRIS FIT AI home">
+          <span class="brand-mark" aria-hidden="true">C<span>+</span></span>
+          <span class="brand-name">CRIS FIT <span>AI</span></span>
+        </a>
+        <p>Move with purpose.<br>Build your stronger self.</p>
+      </div>
+      <div class="footer-links">
+        <div><span class="footer-heading">EXPLORE</span><a href="#dashboard">Dashboard</a><a href="#workouts">Workouts</a><a href="#calisthenics">Calisthenics</a><a href="#nutrition">Nutrition</a><a href="#meal-planner">Meal planner</a></div>
+        <div><span class="footer-heading">YOUR JOURNEY</span><a href="#recovery">Recovery</a><a href="#coach">AI Coach</a><a href="#progress">Progress tracker</a><a href="#membership">Membership</a></div>
+      </div>
+      <a class="back-top" href="#home">BACK TO TOP <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> CRIS FIT AI. ALL RIGHTS RESERVED.</span><span>MADE FOR YOUR NEXT REP.</span></div>
+  </footer>
+</body>
+</html>
