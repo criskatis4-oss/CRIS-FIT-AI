@@ -1,11 +1,12 @@
 if (window.location.protocol !== "file:") {
-  import("./supabase.js")
-    .then(({ supabaseConfigError }) => {
+  Promise.all([import("./supabase.js"), import("./account-auth.js")])
+    .then(([{ supabase, supabaseConfigError }, { initializeAccountAuth }]) => {
       if (supabaseConfigError) {
         console.error(`Supabase is unavailable: ${supabaseConfigError}`);
       }
+      initializeAccountAuth(supabase, supabaseConfigError);
     })
     .catch((error) => {
-      console.error("Unable to load the Supabase client.", error);
+      console.error("Unable to initialize Supabase authentication.", error);
     });
 }

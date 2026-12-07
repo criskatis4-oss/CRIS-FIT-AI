@@ -26,6 +26,7 @@
       </button>
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
         <a href="#home">Home</a>
+        <a id="auth-nav-link" href="#account">Sign in</a>
         <a href="#dashboard">Dashboard</a>
         <a href="#workouts">Workouts</a>
         <a href="#meal-planner" aria-label="Nutrition and meal planner">Nutrition</a>
@@ -54,6 +55,83 @@
         <div class="hero-note"><span class="pulse-dot"></span> Your goals. Your pace. Your next level.</div>
       </div>
       <a class="scroll-cue" href="#workouts" aria-label="Scroll to workouts"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="section account-section" id="account">
+      <div class="container">
+        <div class="section-heading centered-heading reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Your fitness journey starts here <span class="eyebrow-line"></span></p>
+          <h2>YOUR ACCOUNT.<br><span>YOUR NEXT LEVEL.</span></h2>
+          <p>Create an account or sign in to open your personal member dashboard.</p>
+        </div>
+
+        <div class="account-panel">
+          <div class="member-loading" id="member-loading" role="status" hidden>Checking your Supabase session…</div>
+          <div class="auth-content" id="auth-content">
+            <div class="auth-tabs" role="tablist" aria-label="Account access">
+              <button class="auth-tab is-active" id="register-tab" type="button" role="tab" aria-selected="true" aria-controls="register-form">Create account</button>
+              <button class="auth-tab" id="login-tab" type="button" role="tab" aria-selected="false" aria-controls="login-form">Sign in</button>
+            </div>
+
+            <form class="auth-form" id="register-form" role="tabpanel" aria-labelledby="register-tab">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-line"></span> New member</p>
+                <h3>CREATE YOUR ACCOUNT</h3>
+              </div>
+              <label class="auth-field" for="register-name">Full name
+                <input id="register-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your full name" required>
+              </label>
+              <label class="auth-field" for="register-email">Email address
+                <input id="register-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+              </label>
+              <label class="auth-field" for="register-password">Password
+                <span class="auth-password-wrap">
+                  <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+                  <button class="auth-password-toggle" type="button" data-password-toggle="register-password" aria-label="Show password" aria-pressed="false">Show</button>
+                </span>
+              </label>
+              <button class="button button-primary auth-submit" type="submit">Create account <span aria-hidden="true">↗</span></button>
+            </form>
+
+            <form class="auth-form" id="login-form" role="tabpanel" aria-labelledby="login-tab" hidden>
+              <div>
+                <p class="eyebrow"><span class="eyebrow-line"></span> Welcome back</p>
+                <h3>MEMBER SIGN IN</h3>
+              </div>
+              <label class="auth-field" for="login-email">Email address
+                <input id="login-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+              </label>
+              <label class="auth-field" for="login-password">Password
+                <span class="auth-password-wrap">
+                  <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+                  <button class="auth-password-toggle" type="button" data-password-toggle="login-password" aria-label="Show password" aria-pressed="false">Show</button>
+                </span>
+              </label>
+              <button class="button button-primary auth-submit" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+            </form>
+          </div>
+
+          <div class="member-dashboard" id="member-dashboard" hidden>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Member dashboard</p>
+            <h3>YOUR MEMBER PROFILE</h3>
+            <div class="member-profile-details">
+              <div>
+                <p class="member-email-label">FULL NAME</p>
+                <p class="member-profile-value" id="member-name"></p>
+              </div>
+              <div>
+                <p class="member-email-label">EMAIL ADDRESS</p>
+                <p class="member-profile-value" id="member-email"></p>
+              </div>
+            </div>
+            <p class="member-profile-note" id="member-profile-note" role="status" hidden></p>
+            <a class="button button-outline member-dashboard-link" href="#dashboard">View your fitness dashboard <span aria-hidden="true">↗</span></a>
+            <button class="button button-outline member-logout" id="member-logout" type="button">Sign out</button>
+          </div>
+
+          <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+        </div>
+      </div>
     </section>
 
     <section class="section dashboard-section" id="dashboard">
