@@ -19,6 +19,9 @@ function getFriendlyError(error, operation) {
   if (message.includes("weak password") || message.includes("password should be")) {
     return "Choose a stronger password and try again.";
   }
+  if (message.includes("otp_expired") || message.includes("expired") || message.includes("invalid token")) {
+    return "This password reset link is invalid or expired. Request a new one and try again.";
+  }
   if (message.includes("rate limit") || message.includes("too many requests")) {
     return "Too many attempts. Wait a moment and try again.";
   }
@@ -34,8 +37,14 @@ export function initializeAccountAuth(supabase, configurationError) {
   const memberEmail = document.querySelector("#member-email");
   const memberProfileNote = document.querySelector("#member-profile-note");
   const authMessage = document.querySelector("#auth-message");
+  const authTabs = document.querySelector("#auth-tabs");
   const registerForm = document.querySelector("#register-form");
   const loginForm = document.querySelector("#login-form");
+  const passwordResetRequestForm = document.querySelector("#password-reset-request-form");
+  const passwordRecoveryForm = document.querySelector("#password-recovery-form");
+  const forgotPasswordLink = document.querySelector("#forgot-password-link");
+  const resetEmailInput = document.querySelector("#reset-email");
+  const resetCancelButton = document.querySelector("#reset-cancel");
   const logoutButton = document.querySelector("#member-logout");
   const authNavLink = document.querySelector("#auth-nav-link");
   const registerTab = document.querySelector("#register-tab");
@@ -44,7 +53,9 @@ export function initializeAccountAuth(supabase, configurationError) {
   if (
     !memberLoading || !authContent || !memberDashboard || !memberName || !memberEmail ||
     !memberProfileNote ||
-    !authMessage || !registerForm || !loginForm || !logoutButton ||
+    !authMessage || !authTabs || !registerForm || !loginForm ||
+    !passwordResetRequestForm || !passwordRecoveryForm || !forgotPasswordLink ||
+    !resetEmailInput || !resetCancelButton || !logoutButton ||
     !registerTab || !loginTab
   ) {
     return;
@@ -52,8 +63,14 @@ export function initializeAccountAuth(supabase, configurationError) {
 
   function showAuthForm(formToShow) {
     const showRegistration = formToShow === registerForm;
+    authTabs.hidden = false;
+    authContent.hidden = false;
+    memberDashboard.hidden = true;
+    memberLoading.hidden = true;
     registerForm.hidden = !showRegistration;
     loginForm.hidden = showRegistration;
+    passwordResetRequestForm.hidden = true;
+    passwordRecoveryForm.hidden = true;
     registerTab.classList.toggle("is-active", showRegistration);
     loginTab.classList.toggle("is-active", !showRegistration);
     registerTab.setAttribute("aria-selected", String(showRegistration));
@@ -61,8 +78,37 @@ export function initializeAccountAuth(supabase, configurationError) {
     setMessage(authMessage, "", "");
   }
 
+  function showPasswordResetRequest() {
+    resetEmailInput.value = loginForm.elements.email.value.trim();
+    authTabs.hidden = true;
+    authContent.hidden = false;
+    memberDashboard.hidden = true;
+    memberLoading.hidden = true;
+    registerForm.hidden = true;
+    loginForm.hidden = true;
+    passwordResetRequestForm.hidden = false;
+    passwordRecoveryForm.hidden = true;
+    setMessage(authMessage, "", "");
+    resetEmailInput.focus();
+  }
+
+  function showPasswordRecovery() {
+    authTabs.hidden = true;
+    authContent.hidden = false;
+    memberLoading.hidden = true;
+    memberDashboard.hidden = true;
+    registerForm.hidden = true;
+    loginForm.hidden = true;
+    passwordResetRequestForm.hidden = true;
+    passwordRecoveryForm.hidden = false;
+    setMessage(authMessage, "Choose a new password for your account.", "");
+    document.querySelector("#recovery-password").focus();
+  }
+
   registerTab.addEventListener("click", () => showAuthForm(registerForm));
   loginTab.addEventListener("click", () => showAuthForm(loginForm));
+  forgotPasswordLink.addEventListener("click", showPasswordResetRequest);
+  resetCancelButton.addEventListener("click", () => showAuthForm(loginForm));
 
   document.querySelectorAll("[data-password-toggle]").forEach((toggle) => {
     toggle.addEventListener("click", () => {
@@ -89,6 +135,7 @@ export function initializeAccountAuth(supabase, configurationError) {
   }
 
   let profileRequestId = 0;
+  let passwordRecoveryActive = false;
 
   function showLoading() {
     memberLoading.hidden = false;
@@ -165,7 +212,19 @@ export function initializeAccountAuth(supabase, configurationError) {
     }, 0);
   }
 
-  supabase.auth.onAuthStateChange((_event, session) => {
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+      profileRequestId += 1;
+      passwordRecoveryActive = true;
+      showPasswordRecovery();
+      return;
+    }
+
+    if (passwordRecoveryActive && event !== "SIGNED_OUT") return;
+    if (event === "SIGNED_OUT" && passwordRecoveryActive) {
+      passwordRecoveryActive = false;
+      showAuthForm(loginForm);
+    }
     handleSessionChange(session);
   });
 
@@ -222,8 +281,99 @@ export function initializeAccountAuth(supabase, configurationError) {
     }
   }
 
+  async function submitPasswordResetRequest(event) {
+    event.preventDefault();
+    const submitButton = passwordResetRequestForm.querySelector('button[type="submit"]');
+    const email = resetEmailInput.value.trim();
+
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.setAttribute("aria-busy", "true");
+    }
+    setMessage(authMessage, "Sending your password reset email…", "");
+
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: "https://cris-fit-ai-2026.vercel.app"
+      });
+
+      if (error) {
+        console.error("Supabase password reset request failed.", error);
+        setMessage(authMessage, getFriendlyError(error, "send a password reset email"), "error");
+        return;
+      }
+
+      setMessage(
+        authMessage,
+        "If an account exists for this email, a password reset link has been sent.",
+        "success"
+      );
+    } catch (error) {
+      console.error("Supabase password reset request failed.", error);
+      setMessage(authMessage, getFriendlyError(error, "send a password reset email"), "error");
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.removeAttribute("aria-busy");
+      }
+    }
+  }
+
+  async function submitPasswordRecovery(event) {
+    event.preventDefault();
+    const passwordInput = passwordRecoveryForm.elements.password;
+    const confirmationInput = passwordRecoveryForm.elements["password-confirm"];
+    const newPassword = passwordInput.value;
+    const submitButton = passwordRecoveryForm.querySelector('button[type="submit"]');
+
+    if (newPassword !== confirmationInput.value) {
+      setMessage(authMessage, "The new passwords don't match. Please try again.", "error");
+      confirmationInput.focus();
+      return;
+    }
+
+    const requestId = profileRequestId;
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.setAttribute("aria-busy", "true");
+    }
+    setMessage(authMessage, "Updating your password…", "");
+
+    try {
+      const { data, error } = await supabase.auth.updateUser({ password: newPassword });
+      if (requestId !== profileRequestId || !passwordRecoveryActive) return;
+
+      if (error) {
+        console.error("Supabase password update failed.", error);
+        setMessage(authMessage, getFriendlyError(error, "update your password"), "error");
+        return;
+      }
+      if (!data.user) {
+        console.error("Supabase password update returned no user.");
+        setMessage(authMessage, "We couldn't confirm the password update. Please try again.", "error");
+        return;
+      }
+
+      passwordRecoveryActive = false;
+      passwordRecoveryForm.reset();
+      showMember(data.user);
+      setMessage(authMessage, "Your password has been updated successfully.", "success");
+    } catch (error) {
+      if (requestId !== profileRequestId || !passwordRecoveryActive) return;
+      console.error("Supabase password update request failed.", error);
+      setMessage(authMessage, getFriendlyError(error, "update your password"), "error");
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.removeAttribute("aria-busy");
+      }
+    }
+  }
+
   registerForm.addEventListener("submit", (event) => submitAuthForm(event, "register"));
   loginForm.addEventListener("submit", (event) => submitAuthForm(event, "login"));
+  passwordResetRequestForm.addEventListener("submit", submitPasswordResetRequest);
+  passwordRecoveryForm.addEventListener("submit", submitPasswordRecovery);
 
   logoutButton.addEventListener("click", async () => {
     logoutButton.disabled = true;

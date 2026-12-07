@@ -215,8 +215,9 @@ h1, h2 { font-family: var(--heading); font-weight: 800; letter-spacing: .01em; }
 .auth-tab { min-height: 44px; border: 1px solid rgba(255,255,255,.15); background: transparent; color: #aeb5a9; font-size: 10px; font-weight: 700; cursor: pointer; }
 .auth-tab.is-active, .auth-tab:hover { border-color: var(--green); color: var(--green); }
 .auth-form { display: grid; gap: 17px; }
-.auth-form[hidden], .member-dashboard[hidden] { display: none; }
+.auth-tabs[hidden], .auth-form[hidden], .member-dashboard[hidden] { display: none; }
 .auth-form h3, .member-dashboard h3 { margin: 0; font: 700 clamp(28px, 5vw, 38px)/.95 var(--heading); }
+.auth-recovery-copy { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
 .auth-field { min-width: 0; display: grid; gap: 8px; color: #d7dcd3; font-size: 10px; font-weight: 600; }
 .auth-field input { width: 100%; min-width: 0; min-height: 48px; padding: 0 13px; border: 1px solid rgba(255,255,255,.15); border-radius: 0; outline: 0; background: #090b09; color: var(--text); font: 500 12px var(--body); }
 .auth-field input:focus-visible { border-color: var(--green); box-shadow: 0 0 0 2px rgba(193,251,55,.13); }
@@ -226,6 +227,8 @@ h1, h2 { font-family: var(--heading); font-weight: 800; letter-spacing: .01em; }
 .auth-password-toggle { position: absolute; top: 0; right: 0; height: 100%; min-width: 62px; padding: 0 10px; border: 0; background: transparent; color: var(--green); font-size: 9px; font-weight: 700; cursor: pointer; }
 .auth-submit { width: 100%; margin-top: 2px; cursor: pointer; }
 .auth-submit:disabled, .member-logout:disabled { opacity: .6; cursor: wait; }
+.auth-recovery-link { justify-self: end; padding: 2px 0; border: 0; background: transparent; color: var(--green); font-size: 10px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.auth-recovery-link:hover { color: #d2ff69; }
 .auth-message { min-height: 16px; margin: 16px 0 0; color: #aab1a5; font-size: 10px; line-height: 1.6; }
 .auth-message.is-error { color: #ffd58a; }
 .auth-message.is-success { color: var(--green); }
@@ -241,7 +244,7 @@ h1, h2 { font-family: var(--heading); font-weight: 800; letter-spacing: .01em; }
 .member-dashboard-link { width: 100%; margin-top: 25px; }
 .member-logout { width: 100%; margin-top: 10px; background: transparent; color: var(--text); cursor: pointer; }
 .member-logout:hover { border-color: var(--green); color: var(--green); }
-.auth-tab:focus-visible, .auth-password-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.auth-tab:focus-visible, .auth-password-toggle:focus-visible, .auth-recovery-link:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 
 .site-footer { background: #080a08; }
 .footer-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; padding-top: 54px; padding-bottom: 48px; }

@@ -68,7 +68,7 @@
         <div class="account-panel">
           <div class="member-loading" id="member-loading" role="status" hidden>Checking your Supabase session…</div>
           <div class="auth-content" id="auth-content">
-            <div class="auth-tabs" role="tablist" aria-label="Account access">
+            <div class="auth-tabs" id="auth-tabs" role="tablist" aria-label="Account access">
               <button class="auth-tab is-active" id="register-tab" type="button" role="tab" aria-selected="true" aria-controls="register-form">Create account</button>
               <button class="auth-tab" id="login-tab" type="button" role="tab" aria-selected="false" aria-controls="login-form">Sign in</button>
             </div>
@@ -108,6 +108,41 @@
                 </span>
               </label>
               <button class="button button-primary auth-submit" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+              <button class="auth-recovery-link" id="forgot-password-link" type="button">Forgot Password?</button>
+            </form>
+
+            <form class="auth-form" id="password-reset-request-form" hidden>
+              <div>
+                <p class="eyebrow"><span class="eyebrow-line"></span> Account recovery</p>
+                <h3>RESET YOUR PASSWORD</h3>
+                <p class="auth-recovery-copy">Enter your account email and we’ll send you a secure password reset link.</p>
+              </div>
+              <label class="auth-field" for="reset-email">Email address
+                <input id="reset-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+              </label>
+              <button class="button button-primary auth-submit" type="submit">Send reset link <span aria-hidden="true">↗</span></button>
+              <button class="auth-recovery-link" id="reset-cancel" type="button">Back to sign in</button>
+            </form>
+
+            <form class="auth-form" id="password-recovery-form" hidden>
+              <div>
+                <p class="eyebrow"><span class="eyebrow-line"></span> Account recovery</p>
+                <h3>CHOOSE A NEW PASSWORD</h3>
+                <p class="auth-recovery-copy">Enter and confirm your new password to secure your account.</p>
+              </div>
+              <label class="auth-field" for="recovery-password">New password
+                <span class="auth-password-wrap">
+                  <input id="recovery-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+                  <button class="auth-password-toggle" type="button" data-password-toggle="recovery-password" aria-label="Show password" aria-pressed="false">Show</button>
+                </span>
+              </label>
+              <label class="auth-field" for="recovery-password-confirm">Confirm new password
+                <span class="auth-password-wrap">
+                  <input id="recovery-password-confirm" name="password-confirm" type="password" autocomplete="new-password" minlength="8" placeholder="Enter your new password again" required>
+                  <button class="auth-password-toggle" type="button" data-password-toggle="recovery-password-confirm" aria-label="Show password" aria-pressed="false">Show</button>
+                </span>
+              </label>
+              <button class="button button-primary auth-submit" type="submit">Update password <span aria-hidden="true">↗</span></button>
             </form>
           </div>
 
